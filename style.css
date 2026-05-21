@@ -1,0 +1,455 @@
+/* =========================
+   RESET & ROOT
+========================= */
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+:root{
+  --bg:#0d0d0d;
+  --panel:#141414;
+  --card:#1b1b1b;
+  --soft:#242424;
+  --gold:#d4a64f;
+  --gold-light:#f6d48f;
+  --white:#f5f5f5;
+  --gray:#bdbdbd;
+  --accent:#ffcc70;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+  --transition:all .35s ease;
+}
+
+body{
+  font-family:'Plus Jakarta Sans',sans-serif;
+  background:linear-gradient(135deg,#0b0b0b,#151515);
+  color:var(--white);
+  min-height:100vh;
+  overflow-x:hidden;
+  padding:20px;
+}
+
+/* =========================
+   MAIN LAYOUT
+========================= */
+.menu-container{
+  display:grid;
+  grid-template-columns:340px 1fr;
+  gap:24px;
+  max-width:1600px;
+  margin:auto;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.brand-sidebar{
+  background:rgba(20,20,20,.96);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:28px;
+  padding:28px;
+  position:sticky;
+  top:20px;
+  height:fit-content;
+  box-shadow:var(--shadow);
+  animation:slideLeft .8s ease;
+  backdrop-filter:blur(12px);
+}
+
+.brand-header{
+  text-align:center;
+  margin-bottom:28px;
+}
+
+.brand-logo{
+  width:85px;
+  height:85px;
+  margin:auto;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(135deg,var(--gold),#ffdd94);
+  font-size:40px;
+  color:#000;
+  margin-bottom:16px;
+  animation:float 3s ease-in-out infinite;
+  box-shadow:0 8px 24px rgba(212,166,79,.35);
+}
+
+.brand-title{
+  font-family:'Cinzel',serif;
+  font-size:2rem;
+  letter-spacing:3px;
+  color:var(--gold-light);
+}
+
+.brand-tagline{
+  color:var(--gray);
+  margin-top:10px;
+  line-height:1.5;
+  font-size:.95rem;
+}
+
+/* =========================
+   HOTLINE
+========================= */
+.hotline-box{
+  background:linear-gradient(145deg,#1e1e1e,#111);
+  border:1px solid rgba(255,255,255,.05);
+  border-radius:22px;
+  padding:20px;
+  margin-bottom:28px;
+  text-align:center;
+  transition:var(--transition);
+}
+
+.hotline-box:hover{
+  transform:translateY(-5px);
+  border-color:rgba(212,166,79,.5);
+  box-shadow:0 10px 25px rgba(212,166,79,.15);
+}
+
+.hotline-label{
+  display:block;
+  color:var(--gold-light);
+  font-size:.82rem;
+  margin-bottom:10px;
+  letter-spacing:1px;
+}
+
+.hotline-number{
+  display:block;
+  color:#fff;
+  text-decoration:none;
+  font-size:1.25rem;
+  font-weight:700;
+  margin-bottom:8px;
+}
+
+.hotline-number:hover{
+  color:var(--gold-light);
+}
+
+.hotline-sub{
+  font-size:.82rem;
+  color:var(--gray);
+}
+
+/* =========================
+   LOCATIONS
+========================= */
+.section-title{
+  font-size:1.1rem;
+  margin-bottom:18px;
+  color:var(--gold-light);
+}
+
+.locations-section{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+
+.location-card{
+  background:linear-gradient(145deg,#1d1d1d,#131313);
+  border-radius:18px;
+  padding:18px;
+  border:1px solid rgba(255,255,255,.04);
+  transition:var(--transition);
+  position:relative;
+  overflow:hidden;
+}
+
+.location-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
+  transition:.8s;
+}
+
+.location-card:hover::before{
+  left:100%;
+}
+
+.location-card:hover{
+  transform:translateY(-6px) scale(1.02);
+  border-color:rgba(212,166,79,.5);
+  box-shadow:0 12px 25px rgba(0,0,0,.4);
+}
+
+.location-name{
+  font-weight:700;
+  margin-bottom:8px;
+  color:#fff;
+}
+
+.location-detail{
+  color:var(--gray);
+  font-size:.9rem;
+  margin-bottom:8px;
+  line-height:1.5;
+}
+
+.location-ext{
+  color:var(--gold-light);
+  font-size:.9rem;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.menu-content{
+  background:rgba(18,18,18,.96);
+  border-radius:28px;
+  padding:32px;
+  border:1px solid rgba(255,255,255,.06);
+  box-shadow:var(--shadow);
+  animation:fadeUp .8s ease;
+}
+
+/* =========================
+   RADIO
+========================= */
+.state-radio{
+  display:none;
+}
+
+/* =========================
+   NAVIGATION
+========================= */
+.menu-navigation{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-bottom:34px;
+}
+
+.tab-label{
+  padding:14px 22px;
+  border-radius:50px;
+  background:#1f1f1f;
+  cursor:pointer;
+  transition:var(--transition);
+  font-weight:600;
+  border:1px solid transparent;
+}
+
+.tab-label:hover{
+  background:linear-gradient(135deg,var(--gold),#f0c46c);
+  color:#000;
+  transform:translateY(-3px);
+}
+
+#tab-all:checked ~ .menu-navigation label[for="tab-all"],
+#tab-starters:checked ~ .menu-navigation label[for="tab-starters"],
+#tab-mains:checked ~ .menu-navigation label[for="tab-mains"],
+#tab-desserts:checked ~ .menu-navigation label[for="tab-desserts"]{
+  background:linear-gradient(135deg,var(--gold),#f0c46c);
+  color:#000;
+  box-shadow:0 8px 20px rgba(212,166,79,.3);
+}
+
+/* =========================
+   MENU GRID
+========================= */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:24px;
+}
+
+/* =========================
+   MENU CARD
+========================= */
+.menu-item{
+  background:linear-gradient(145deg,#1a1a1a,#121212);
+  border-radius:24px;
+  padding:24px;
+  border:1px solid rgba(255,255,255,.05);
+  transition:var(--transition);
+  position:relative;
+  overflow:hidden;
+  animation:fadeCard .8s ease;
+}
+
+.menu-item::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(135deg,transparent,rgba(255,255,255,.04));
+  opacity:0;
+  transition:var(--transition);
+}
+
+.menu-item:hover::after{
+  opacity:1;
+}
+
+.menu-item:hover{
+  transform:translateY(-10px);
+  border-color:rgba(212,166,79,.45);
+  box-shadow:0 20px 35px rgba(0,0,0,.45);
+}
+
+.item-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:18px;
+}
+
+.item-emoji{
+  font-size:2rem;
+}
+
+.item-price{
+  background:linear-gradient(135deg,var(--gold),#f0c46c);
+  color:#000;
+  padding:8px 14px;
+  border-radius:50px;
+  font-weight:700;
+  font-size:.9rem;
+}
+
+.item-title{
+  font-size:1.2rem;
+  margin-bottom:14px;
+  line-height:1.4;
+}
+
+.item-description{
+  color:var(--gray);
+  line-height:1.7;
+  font-size:.95rem;
+  margin-bottom:18px;
+}
+
+.item-tag{
+  display:inline-block;
+  padding:8px 14px;
+  border-radius:50px;
+  background:#262626;
+  color:var(--gold-light);
+  font-size:.82rem;
+  border:1px solid rgba(255,255,255,.05);
+}
+
+/* =========================
+   FILTERING
+========================= */
+#tab-starters:checked ~ .menu-grid .menu-item{
+  display:none;
+}
+
+#tab-starters:checked ~ .menu-grid .category-starter{
+  display:block;
+}
+
+#tab-mains:checked ~ .menu-grid .menu-item{
+  display:none;
+}
+
+#tab-mains:checked ~ .menu-grid .category-main{
+  display:block;
+}
+
+#tab-desserts:checked ~ .menu-grid .menu-item{
+  display:none;
+}
+
+#tab-desserts:checked ~ .menu-grid .category-dessert{
+  display:block;
+}
+
+/* =========================
+   ANIMATIONS
+========================= */
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes slideLeft{
+  from{
+    opacity:0;
+    transform:translateX(-40px);
+  }
+  to{
+    opacity:1;
+    transform:translateX(0);
+  }
+}
+
+@keyframes fadeCard{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0);
+  }
+  50%{
+    transform:translateY(-10px);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media(max-width:1100px){
+  .menu-container{
+    grid-template-columns:1fr;
+  }
+
+  .brand-sidebar{
+    position:relative;
+    top:0;
+  }
+}
+
+@media(max-width:768px){
+  body{
+    padding:14px;
+  }
+
+  .menu-content,
+  .brand-sidebar{
+    padding:22px;
+  }
+
+  .brand-title{
+    font-size:1.7rem;
+  }
+
+  .menu-navigation{
+    justify-content:center;
+  }
+
+  .tab-label{
+    width:100%;
+    text-align:center;
+  }
+
+  .menu-grid{
+    grid-template-columns:1fr;
+  }
+}
